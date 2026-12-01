@@ -8,7 +8,7 @@ using UnityEngine.Rendering;
 
 public static class WindTaskSetup
 {
-    private const string WeatherPrefabsDir = "Assets/Prefabs/Weather";
+    private const string WeatherPrefabsDir = "Assets/Weather Elements";
     private const string WeatherMaterialsDir = "Assets/Materials/Weather";
     private const string TestScenePath = "Assets/Scenes/WindTestScene.unity";
 
@@ -144,7 +144,7 @@ public static class WindTaskSetup
 
     private static void EnsureDirectories()
     {
-        CreateFolderRecursive("Assets/Prefabs/Weather");
+        CreateFolderRecursive("Assets/Weather Elements");
         CreateFolderRecursive("Assets/Materials/Weather");
         CreateFolderRecursive("Assets/Models");
         CreateFolderRecursive("Assets/Scenes");
