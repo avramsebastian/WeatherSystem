@@ -101,6 +101,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6908448708810359157}
   - component: {fileID: 2933422585594887978}
+  - component: {fileID: 7391846205173948212}
   m_Layer: 0
   m_Name: WindPineTree
   m_TagString: Untagged
@@ -144,3 +145,26 @@ LODGroup:
     - renderer: {fileID: 3687797401991834659}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
+--- !u!136 &7391846205173948212
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8789505837540466832}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 1.1
+  m_Height: 6
+  m_Direction: 1
+  m_Center: {x: 0, y: 3, z: 0}

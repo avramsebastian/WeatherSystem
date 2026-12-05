@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20a331ac1321f064e964a5408ab51e44, type: 3}
+  m_Name: Snow
+  m_EditorClassIdentifier: Assembly-CSharp::WeatherPreset
+  type: 5
+  displayName: Snow
+  values:
+    rain: 0
+    snow: 1
+    clouds: 0.9
+    cloudDarkness: 0.3
+    fog: 0.3
+    windStrength: 0.3
+    sunIntensity: 0.5
+    sunTint: {r: 0.863, g: 0.902, b: 1, a: 1}
+    ambientIntensity: 0.8
+    lightningFrequency: 0
+    wetness: 0.3
+    minTemperature: -6
+    maxTemperature: 0
