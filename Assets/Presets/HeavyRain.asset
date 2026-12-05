@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20a331ac1321f064e964a5408ab51e44, type: 3}
+  m_Name: HeavyRain
+  m_EditorClassIdentifier: Assembly-CSharp::WeatherPreset
+  type: 3
+  displayName: Heavy Rain
+  values:
+    rain: 1
+    snow: 0
+    clouds: 1
+    cloudDarkness: 0.7
+    fog: 0.3
+    windStrength: 0.8
+    sunIntensity: 0.25
+    sunTint: {r: 0.627, g: 0.667, b: 0.745, a: 1}
+    ambientIntensity: 0.5
+    lightningFrequency: 0.1
+    wetness: 1
+    minTemperature: 7
+    maxTemperature: 12
