@@ -101,6 +101,7 @@ GameObject:
   m_Component:
   - component: {fileID: 716876696783563342}
   - component: {fileID: 1129777463971418279}
+  - component: {fileID: 7391846205173948214}
   m_Layer: 0
   m_Name: WeatherTreePrefab
   m_TagString: Untagged
@@ -144,3 +145,26 @@ LODGroup:
     - renderer: {fileID: 4352324182057038388}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
+--- !u!136 &7391846205173948214
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4112244172050405492}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 1.2
+  m_Height: 8
+  m_Direction: 1
+  m_Center: {x: 0, y: 4, z: 0}
