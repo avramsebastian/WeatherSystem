@@ -5061,6 +5061,7 @@ GameObject:
   - component: {fileID: 1349031125}
   - component: {fileID: 1349031128}
   - component: {fileID: 1349031127}
+  - component: {fileID: 1349031129}
   m_Layer: 5
   m_Name: ControlPanel
   m_TagString: Untagged
@@ -5174,6 +5175,32 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &1349031129
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1349031123}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d5f1f4fcaeb2341b979f4e1aba685c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeatherControlPanel
+  dayNightCycle: {fileID: 1687723450}
+  mainMenuSceneName: MainMenu
+  statusText: {fileID: 228470651}
+  fromDropdown: {fileID: 1831023051}
+  toDropdown: {fileID: 170313762}
+  transitionSlider: {fileID: 2020061238}
+  transitionValue: {fileID: 755232041}
+  startTransitionButton: {fileID: 921075985}
+  intensitySlider: {fileID: 1385207999}
+  intensityValue: {fileID: 482765722}
+  autoCycleToggle: {fileID: 1465484530}
+  pauseButton: {fileID: 1532975719}
+  resetButton: {fileID: 1398672743}
+  mainMenuButton: {fileID: 468636870}
 --- !u!1 &1358105901
 GameObject:
   m_ObjectHideFlags: 0

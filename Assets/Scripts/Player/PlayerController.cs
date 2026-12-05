@@ -43,17 +43,18 @@ public class PlayerController : MonoBehaviour
         }
 
         Vector3 move = (forward * input.y + right * input.x).normalized * walkSpeed;
+        float deltaTime = Mathf.Min(Time.unscaledDeltaTime, 0.1f);
 
         if (controller.isGrounded && verticalVelocity < 0f)
             verticalVelocity = -2f;
-        verticalVelocity += gravity * Time.deltaTime;
+        verticalVelocity += gravity * deltaTime;
 
-        controller.Move((move + Vector3.up * verticalVelocity) * Time.deltaTime);
+        controller.Move((move + Vector3.up * verticalVelocity) * deltaTime);
 
         if (move.sqrMagnitude > 0.01f)
         {
             Quaternion targetRotation = Quaternion.LookRotation(move);
-            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, turnSpeed * Time.deltaTime);
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, turnSpeed * deltaTime);
         }
     }
 }
