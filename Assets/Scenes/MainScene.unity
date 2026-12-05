@@ -1442,6 +1442,9 @@ MonoBehaviour:
   walkSpeed: 15
   turnSpeed: 10
   gravity: -20
+  terrain: {fileID: 0}
+  edgeMargin: 2
+  fallLimit: 20
 --- !u!143 &187213989
 CharacterController:
   m_ObjectHideFlags: 0
@@ -1886,15 +1889,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5617527529606027904, guid: eeb01053321eb714abd00d24858684c7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 152.923
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5617527529606027904, guid: eeb01053321eb714abd00d24858684c7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 6.28539
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5617527529606027904, guid: eeb01053321eb714abd00d24858684c7, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -845.45044
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5617527529606027904, guid: eeb01053321eb714abd00d24858684c7, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1927,7 +1930,16 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1242343634852557086, guid: eeb01053321eb714abd00d24858684c7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 481383567}
+    - targetCorrespondingSourceObject: {fileID: 1242343634852557086, guid: eeb01053321eb714abd00d24858684c7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 481383566}
+    - targetCorrespondingSourceObject: {fileID: 1242343634852557086, guid: eeb01053321eb714abd00d24858684c7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 481383568}
   m_SourcePrefab: {fileID: 100100000, guid: eeb01053321eb714abd00d24858684c7, type: 3}
 --- !u!4 &275732765 stripped
 Transform:
@@ -2386,7 +2398,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 9102506685748682401, guid: e23568de25ba9174f9472e9bb369a505, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1101168420}
+    - targetCorrespondingSourceObject: {fileID: 9102506685748682401, guid: e23568de25ba9174f9472e9bb369a505, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1101168419}
   m_SourcePrefab: {fileID: 100100000, guid: e23568de25ba9174f9472e9bb369a505, type: 3}
 --- !u!4 &380078382 stripped
 Transform:
@@ -2537,6 +2555,60 @@ MonoBehaviour:
   m_LayoutPriority: 1
   m_MaxWidth: -1
   m_MaxHeight: -1
+--- !u!1 &481383563 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1242343634852557086, guid: eeb01053321eb714abd00d24858684c7, type: 3}
+  m_PrefabInstance: {fileID: 275732764}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &481383566
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 481383563}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8deeb0fb66424d2499a4aa45ccde2289, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FollowActiveCamera
+  height: 15
+  forwardDistance: 5
+  snapToGround: 0
+--- !u!114 &481383567
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 481383563}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cf1e54a94ad6584e941d9bb98853ce2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeatherParticleEffect
+  channel: 0
+  stageStart: 0.5
+  stageEnd: 1
+  tintByCloudDarkness: 0
+  lightColor: {r: 1, g: 1, b: 1, a: 1}
+  darkColor: {r: 0.35, g: 0.37, b: 0.42, a: 1}
+--- !u!114 &481383568
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 481383563}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a2ce694b731f9142bbf0dc4a35caa6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeatherWindSlant
+  windController: {fileID: 1101168417}
+  slantSpeed: 6
+  stageStart: 0
+  stageEnd: 0.6
 --- !u!1 &482765720
 GameObject:
   m_ObjectHideFlags: 0
@@ -4775,6 +4847,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1099822041}
   m_CullTransparentMesh: 1
+--- !u!1 &1101168416 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9102506685748682401, guid: e23568de25ba9174f9472e9bb369a505, type: 3}
+  m_PrefabInstance: {fileID: 380078381}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1101168417 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8487546737207744401, guid: e23568de25ba9174f9472e9bb369a505, type: 3}
+  m_PrefabInstance: {fileID: 380078381}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1101168416}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04bd38a8e1e37ae4bb679f078df67c2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WindController
+--- !u!114 &1101168419
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1101168416}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8deeb0fb66424d2499a4aa45ccde2289, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FollowActiveCamera
+  height: 0
+  forwardDistance: 10
+  snapToGround: 1
+--- !u!114 &1101168420
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1101168416}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 827041d0fe74e5648b6a69c09fdbe0c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeatherWindLink
+  windController: {fileID: 1101168417}
+  stageStart: 0
+  stageEnd: 0.6
 --- !u!1 &1134117349
 GameObject:
   m_ObjectHideFlags: 0
@@ -5834,6 +5952,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1443164617}
   m_CullTransparentMesh: 1
+--- !u!1 &1447097727 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1242343634852557086, guid: 208314707e27fd343b4ebdddf34ce8b1, type: 3}
+  m_PrefabInstance: {fileID: 2018411936}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1465484528
 GameObject:
   m_ObjectHideFlags: 0
@@ -7128,7 +7251,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4829103746519283198, guid: 8c4e72a9b51d3f4eab9102c37485d6f1, type: 3}
       propertyPath: playOnAwake
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4829103746519283741, guid: 8c4e72a9b51d3f4eab9102c37485d6f1, type: 3}
       propertyPath: m_Name
@@ -7189,7 +7312,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4829103746519283741, guid: 8c4e72a9b51d3f4eab9102c37485d6f1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1787585888}
   m_SourcePrefab: {fileID: 100100000, guid: 8c4e72a9b51d3f4eab9102c37485d6f1, type: 3}
 --- !u!4 &1738715470 stripped
 Transform:
@@ -7475,6 +7601,29 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!1 &1787585885 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4829103746519283741, guid: 8c4e72a9b51d3f4eab9102c37485d6f1, type: 3}
+  m_PrefabInstance: {fileID: 1738715469}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1787585888
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1787585885}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cf1e54a94ad6584e941d9bb98853ce2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeatherParticleEffect
+  channel: 2
+  stageStart: 0
+  stageEnd: 0.4
+  tintByCloudDarkness: 1
+  lightColor: {r: 1, g: 1, b: 1, a: 1}
+  darkColor: {r: 0.3529412, g: 0.37254903, b: 0.42, a: 1}
 --- !u!1 &1798154260
 GameObject:
   m_ObjectHideFlags: 0
@@ -8443,13 +8592,71 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1242343634852557086, guid: 208314707e27fd343b4ebdddf34ce8b1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2018411942}
+    - targetCorrespondingSourceObject: {fileID: 1242343634852557086, guid: 208314707e27fd343b4ebdddf34ce8b1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2018411941}
+    - targetCorrespondingSourceObject: {fileID: 1242343634852557086, guid: 208314707e27fd343b4ebdddf34ce8b1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2018411940}
   m_SourcePrefab: {fileID: 100100000, guid: 208314707e27fd343b4ebdddf34ce8b1, type: 3}
 --- !u!4 &2018411937 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5617527529606027904, guid: 208314707e27fd343b4ebdddf34ce8b1, type: 3}
   m_PrefabInstance: {fileID: 2018411936}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2018411940
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1447097727}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a2ce694b731f9142bbf0dc4a35caa6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeatherWindSlant
+  windController: {fileID: 1101168417}
+  slantSpeed: 3
+  stageStart: 0
+  stageEnd: 0.6
+--- !u!114 &2018411941
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1447097727}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cf1e54a94ad6584e941d9bb98853ce2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeatherParticleEffect
+  channel: 1
+  stageStart: 0.4
+  stageEnd: 1
+  tintByCloudDarkness: 0
+  lightColor: {r: 1, g: 1, b: 1, a: 1}
+  darkColor: {r: 0.35, g: 0.37, b: 0.42, a: 1}
+--- !u!114 &2018411942
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1447097727}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8deeb0fb66424d2499a4aa45ccde2289, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FollowActiveCamera
+  height: 12
+  forwardDistance: 5
+  snapToGround: 0
 --- !u!1 &2020061236
 GameObject:
   m_ObjectHideFlags: 0
