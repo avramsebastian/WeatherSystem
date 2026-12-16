@@ -7,7 +7,8 @@ public class DayNightCycle : MonoBehaviour
     [SerializeField] private float hoursPerSecond = 0.5f;
     [SerializeField] private Vector3 sunAxis = Vector3.right;
     [SerializeField] private Gradient sunColorByTime;
-    [SerializeField] private AnimationCurve sunIntensityByTime = new AnimationCurve(
+    [SerializeField]
+    private AnimationCurve sunIntensityByTime = new AnimationCurve(
         new Keyframe(0f, 0.05f),
         new Keyframe(5.5f, 0.2f),
         new Keyframe(7f, 1.5f),
@@ -16,6 +17,9 @@ public class DayNightCycle : MonoBehaviour
         new Keyframe(20f, 0.2f),
         new Keyframe(24f, 0.05f)
     );
+
+    private float defaultAmbientIntensity;
+    private Color defaultAmbientColor;
 
     public float CurrentHour => currentHour;
 
@@ -32,6 +36,9 @@ public class DayNightCycle : MonoBehaviour
 
     private void Awake()
     {
+        defaultAmbientIntensity = RenderSettings.ambientIntensity;
+        defaultAmbientColor = RenderSettings.ambientLight;
+
         if (sunLight == null)
         {
             sunLight = RenderSettings.sun != null ? RenderSettings.sun : FindAnyObjectByType<Light>();
@@ -72,7 +79,10 @@ public class DayNightCycle : MonoBehaviour
     private void OnValidate()
     {
         currentHour = (currentHour % 24f + 24f) % 24f;
-        ApplySunState();
+        if (Application.isPlaying)
+        {
+            ApplySunState();
+        }
     }
 
     public void SetTime(float hour)
@@ -89,8 +99,24 @@ public class DayNightCycle : MonoBehaviour
         float sunAngle = (currentHour - 6f) * 15f;
         sunLight.transform.localRotation = Quaternion.Euler(sunAngle, -30f, 0f);
 
-        sunLight.color = sunColorByTime.Evaluate(dayProgress);
-        sunLight.intensity = sunIntensityByTime.Evaluate(currentHour);
+        Color baseColor = sunColorByTime.Evaluate(dayProgress);
+        float baseIntensity = sunIntensityByTime.Evaluate(currentHour);
+
+        WeatherManager manager = WeatherManager.Instance;
+        if (manager != null)
+        {
+            WeatherValues weather = manager.GetValues(0f, 0.5f);
+            sunLight.color = baseColor * weather.SunTint;
+            sunLight.intensity = baseIntensity * weather.SunIntensity;
+            RenderSettings.ambientIntensity = weather.AmbientIntensity;
+        }
+        else
+        {
+            sunLight.color = baseColor;
+            sunLight.intensity = baseIntensity;
+            RenderSettings.ambientIntensity = defaultAmbientIntensity;
+            RenderSettings.ambientLight = defaultAmbientColor;
+        }
 
         if (RenderSettings.sun == null)
         {

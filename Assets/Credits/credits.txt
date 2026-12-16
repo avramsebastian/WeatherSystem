@@ -3,6 +3,7 @@ Team Members: Alexandru Larisa, Andrei Denis, Avram Sebastian, Balaita Ioana
 
 Credits:
 Terrain Textures Pack Free – Objective Environment (Unity Asset Store)
+Street Lamps 2 – SpaceZeta (Unity Asset Store, Standard Unity Asset Store EULA)
 LIGHT RAIN – Liecio (Pixabay)
 Rain Sound – SoundReality (Pixabay)
 Thunder Strike – Universfield (Pixabay)
