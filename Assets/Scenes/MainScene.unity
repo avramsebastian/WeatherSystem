@@ -2845,6 +2845,7 @@ GameObject:
   m_Component:
   - component: {fileID: 525984025}
   - component: {fileID: 525984026}
+  - component: {fileID: 525984027}
   m_Layer: 0
   m_Name: WeatherAudio
   m_TagString: Untagged
@@ -2964,6 +2965,32 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &525984027
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 525984024}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2673b59a3afd3e3478eb7ce2214b52b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeatherAudio
+  clearClip: {fileID: 8300000, guid: 36725919ee8a7bc4f982c97979bf143a, type: 3}
+  lightRainClip: {fileID: 8300000, guid: 74f6263bb2a27894b8ff2b1a81da0000, type: 3}
+  heavyRainClip: {fileID: 8300000, guid: 1186f2119ff1c8a4bac3445cc57d5b7e, type: 3}
+  lightWindClip: {fileID: 8300000, guid: cfb24c31cbe7c3a4d80edb373ce534fb, type: 3}
+  heavyWindClip: {fileID: 8300000, guid: 78a4c5bf77d19484ca585efc49fd7d39, type: 3}
+  snowClip: {fileID: 8300000, guid: 9a8ea62c6619b11449e50ca6854eeaa7, type: 3}
+  fogClip: {fileID: 8300000, guid: a2016f5c724f755418dc77442579de31, type: 3}
+  masterVolume: 0.8
+  clearMaxVolume: 0.55
+  rainMaxVolume: 0.85
+  windMaxVolume: 0.7
+  snowMaxVolume: 0.65
+  fogMaxVolume: 0.55
+  fadeSpeed: 2.5
 --- !u!1 &576528690
 GameObject:
   m_ObjectHideFlags: 0
