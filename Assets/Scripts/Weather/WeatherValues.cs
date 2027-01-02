@@ -61,7 +61,9 @@ public struct WeatherValues
         result.fog *= intensity;
         result.windStrength *= intensity;
         result.lightningFrequency *= intensity;
+        result.clouds *= intensity;
         result.cloudDarkness *= intensity;
+        result.wetness *= intensity;
         result.sunIntensity = Mathf.Lerp(1f, sunIntensity, intensity);
         result.ambientIntensity = Mathf.Lerp(1f, ambientIntensity, intensity);
         return result;

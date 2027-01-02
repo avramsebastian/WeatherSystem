@@ -20,7 +20,7 @@ MonoBehaviour:
     clouds: 0.1
     cloudDarkness: 0
     fog: 0
-    windStrength: 0.2
+    windStrength: 0
     sunIntensity: 1
     sunTint: {r: 1, g: 1, b: 1, a: 1}
     ambientIntensity: 1

@@ -14,6 +14,8 @@ public class WeatherParticleEffect : MonoBehaviour
     [SerializeField] private WeatherChannel channel;
     [SerializeField, Range(0f, 1f)] private float stageStart = 0f;
     [SerializeField, Range(0f, 1f)] private float stageEnd = 1f;
+    [SerializeField, Range(0f, 1f)] private float fadeOutStart = 0f;
+    [SerializeField, Range(0f, 1f)] private float fadeOutEnd = 0.6f;
     [SerializeField] private bool tintByCloudDarkness;
     [SerializeField] private Color lightColor = Color.white;
     [SerializeField] private Color darkColor = new Color(0.35f, 0.37f, 0.42f, 1f);
@@ -50,7 +52,8 @@ public class WeatherParticleEffect : MonoBehaviour
         if (manager == null) return;
 
         WeatherValues values = manager.GetValues(stageStart, stageEnd);
-        float amount = GetAmount(values);
+        WeatherValues fadeOutValues = manager.GetValues(fadeOutStart, fadeOutEnd);
+        float amount = Mathf.Min(GetAmount(values), GetAmount(fadeOutValues));
 
         for (int i = 0; i < systems.Count; i++)
         {

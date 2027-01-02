@@ -20,6 +20,7 @@ public class WeatherManager : MonoBehaviour
     private bool isPaused;
 
     public event Action WeatherChanged;
+    public event Action SimulationReset;
 
     public WeatherPreset[] Presets => presets;
     public WeatherPreset From => fromPreset;
@@ -153,6 +154,7 @@ public class WeatherManager : MonoBehaviour
         intensity = 1f;
         ApplyStartWeather();
         if (dayNightCycle != null) dayNightCycle.SetTime(resetHour);
+        SimulationReset?.Invoke();
         NotifyChanged();
     }
 
