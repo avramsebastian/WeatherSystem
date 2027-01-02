@@ -21,7 +21,7 @@ MonoBehaviour:
     cloudDarkness: 0.3
     fog: 0.3
     windStrength: 0.3
-    sunIntensity: 0.5
+    sunIntensity: 0.55
     sunTint: {r: 0.863, g: 0.902, b: 1, a: 1}
     ambientIntensity: 0.8
     lightningFrequency: 0
