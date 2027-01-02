@@ -17,7 +17,7 @@ MonoBehaviour:
   values:
     rain: 0
     snow: 1
-    clouds: 0.9
+    clouds: 0.45
     cloudDarkness: 0.3
     fog: 0.3
     windStrength: 0.3
