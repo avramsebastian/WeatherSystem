@@ -8755,8 +8755,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeatherParticleEffect
   channel: 1
-  stageStart: 0.4
-  stageEnd: 1
+  stageStart: 0.2
+  stageEnd: 0.75
   tintByCloudDarkness: 0
   lightColor: {r: 1, g: 1, b: 1, a: 1}
   darkColor: {r: 0.35, g: 0.37, b: 0.42, a: 1}
